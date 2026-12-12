@@ -14,15 +14,18 @@ export const getStream = async function ({
   providerContext: ProviderContext;
   isDownload?: boolean;
 }): Promise<Stream[]> {
-  if (!link || !link.startsWith("https://")) {
+  const demoUrl =
+    "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+
+  if (link !== demoUrl) {
     return [];
   }
 
   return [
     {
-      server: "Official Video",
-      link,
-      type: type || "m3u8",
+      server: "Public HLS Demo",
+      link: demoUrl,
+      type: "m3u8",
       quality: "Auto",
     },
   ];
