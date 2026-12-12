@@ -1,4 +1,3 @@
-
 import { Stream, ProviderContext } from "../types";
 
 export const getStream = async function ({
@@ -14,15 +13,5 @@ export const getStream = async function ({
   providerContext: ProviderContext;
   isDownload?: boolean;
 }): Promise<Stream[]> {
-  if (link.startsWith("https://")) {
-    return [
-      {
-        title: "Open Official Website",
-        url: link,
-        type: "external",
-      },
-    ];
-  }
-
   return [];
 };
