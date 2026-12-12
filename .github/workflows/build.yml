@@ -1,1 +1,34 @@
+name: Build Vega providers
 
+on:
+  push:
+    branches: [main]
+  paths:
+    - 'providers/**'
+    - 'manifest.json'
+    - 'package.json'
+    - 'package-lock.json'
+    - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: stefanzwecker/git-auto-commit-action@v5
+        with:
+          commit_message: "Build provider bundle [skip ci]"
+          file_pattern: "dist/**"
