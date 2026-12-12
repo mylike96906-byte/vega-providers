@@ -1,11 +1,13 @@
 
-import { Info, ProviderContext } from "../types";
+import { Info, ProviderContext, Content } from "../types";
 
 export const getMeta = async function ({
   link,
+  provider,
   providerContext,
 }: {
   link: string;
+  provider: Content["provider"];
   providerContext: ProviderContext;
 }): Promise<Info> {
   return {
@@ -14,7 +16,6 @@ export const getMeta = async function ({
     image: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba",
     imdbId: "",
     type: "movie",
-
     linkList: [
       {
         title: "Demo Video",
@@ -28,7 +29,6 @@ export const getMeta = async function ({
         ],
       },
     ],
-
     webUrl: link,
   };
 };
