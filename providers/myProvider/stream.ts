@@ -1,3 +1,4 @@
+
 import { Stream, ProviderContext } from "../types";
 
 export const getStream = async function ({
@@ -13,5 +14,16 @@ export const getStream = async function ({
   providerContext: ProviderContext;
   isDownload?: boolean;
 }): Promise<Stream[]> {
-  return [];
+  if (!link || !link.startsWith("https://")) {
+    return [];
+  }
+
+  return [
+    {
+      server: "Official Video",
+      link,
+      type: type || "m3u8",
+      quality: "Auto",
+    },
+  ];
 };
